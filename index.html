@@ -59,6 +59,7 @@
         </button>
       </div>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
@@ -101,6 +102,10 @@
         </div>
 
         <div class="hero-visual" aria-label="Interactive research signal visualizer">
+          <div class="hero-visual-top" aria-hidden="true">
+            <span class="hv-badge"><i class="live-dot"></i>OFL · 60°</span>
+            <span class="hv-sub">CONCEPT VISUAL</span>
+          </div>
           <canvas id="heroCanvas"></canvas>
           <div class="hero-visual-caption">
             <span data-i18n="hero.canvasLabel">Interactive Signal Motif</span>
@@ -113,6 +118,28 @@
         </div>
       </div>
     </section>
+
+    <!-- Subtle Research Spectrum Ribbon -->
+    <div class="spectrum-strip" aria-hidden="true">
+      <div class="spectrum-track">
+        <span>Unified Multimodal</span><i class="sep"></i>
+        <span>Any-to-Any Generation</span><i class="sep"></i>
+        <span>Omni-modal Full-duplex</span><i class="sep"></i>
+        <span>Real-time Streaming</span><i class="sep"></i>
+        <span>Long-Horizon Agents</span><i class="sep"></i>
+        <span>Verifiable RL</span><i class="sep"></i>
+        <span>World Models</span><i class="sep"></i>
+        <span>Open Science</span><i class="sep"></i>
+        <span>Unified Multimodal</span><i class="sep"></i>
+        <span>Any-to-Any Generation</span><i class="sep"></i>
+        <span>Omni-modal Full-duplex</span><i class="sep"></i>
+        <span>Real-time Streaming</span><i class="sep"></i>
+        <span>Long-Horizon Agents</span><i class="sep"></i>
+        <span>Verifiable RL</span><i class="sep"></i>
+        <span>World Models</span><i class="sep"></i>
+        <span>Open Science</span><i class="sep"></i>
+      </div>
+    </div>
 
     <!-- 01 / Mission -->
     <section class="section" id="mission">
@@ -134,6 +161,31 @@
             <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--accent);" data-i18n="mission.aside2">
               Explore the unknown. Engineer the future. Keep it open.
             </p>
+          </div>
+        </div>
+        <div class="mission-arc" id="missionArc" aria-label="Research Thesis">
+          <div class="arc-step">
+            <span class="arc-num">I</span>
+            <div>
+              <strong data-i18n="arc.s1t">Perceive &amp; Generate</strong>
+              <span data-i18n="arc.s1d">Unified multimodal representations</span>
+            </div>
+          </div>
+          <div class="arc-connector" aria-hidden="true"></div>
+          <div class="arc-step">
+            <span class="arc-num">II</span>
+            <div>
+              <strong data-i18n="arc.s2t">Listen &amp; Respond</strong>
+              <span data-i18n="arc.s2d">Continuous full-duplex interaction</span>
+            </div>
+          </div>
+          <div class="arc-connector" aria-hidden="true"></div>
+          <div class="arc-step">
+            <span class="arc-num">III</span>
+            <div>
+              <strong data-i18n="arc.s3t">Reason &amp; Evolve</strong>
+              <span data-i18n="arc.s3d">Autonomous agents via RL</span>
+            </div>
           </div>
         </div>
       </div>

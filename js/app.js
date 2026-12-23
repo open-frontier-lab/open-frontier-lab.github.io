@@ -152,6 +152,13 @@
   /* ==========================================================================
      Home page renderers
      ========================================================================== */
+  const PILLAR_MOTIFS = {
+    multimodal: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="4.5"/><circle cx="14.5" cy="9.5" r="4.5" opacity=".75"/><circle cx="12" cy="14" r="4.5" opacity=".55"/><circle cx="12" cy="11" r="1.4" fill="currentColor" stroke="none"/></svg>`,
+    "full-duplex": `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 9c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-2 3-1.5"/><path d="M3 15c2.5 3 5 3 7.5 0s5-3 7.5 0 2.5 2 3 1.5" stroke="#0284c7"/><line x1="12" y1="4" x2="12" y2="20" stroke-dasharray="2 2" opacity=".45"/></svg>`,
+    "agent-rl": `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="6.5" r="2" opacity=".55"/><circle cx="12" cy="17.5" r="2" opacity=".55"/><circle cx="19" cy="12" r="2.2" fill="#0284c7" stroke="#0284c7"/><path d="M7 12h9.5"/><path d="M6.8 10.6 10.3 7.8M6.8 13.4l3.5 2.8" opacity=".55"/></svg>`,
+    frontier: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"/><path d="M12 12 20 7.5M12 12 4 7.5M12 12v9" opacity=".65"/></svg>`
+  };
+
   function renderPillars() {
     const el = document.getElementById("pillarsGrid");
     if (!el) return;
@@ -160,7 +167,10 @@
         (p) => `
       <article class="pillar-card reveal visible">
         <div class="pillar-top">
-          <span class="pillar-num">${p.num}</span>
+          <div class="pillar-head-meta">
+            <span class="pillar-motif">${PILLAR_MOTIFS[p.id] || ""}</span>
+            <span class="pillar-num">${p.num}</span>
+          </div>
           <span class="pillar-tag">${t(p.tag)}</span>
         </div>
         <h3 class="pillar-title">${t(p.title)}</h3>
@@ -171,6 +181,7 @@
       </article>`
       )
       .join("");
+    bindSpotlight(el);
   }
 
   function renderFilters() {
@@ -237,6 +248,51 @@
         if (item) openBibtexModal(t(item.title), item.bibtex);
       });
     });
+    bindSpotlight(el);
+  }
+
+  function bindSpotlight(container) {
+    if (!container) return;
+    container.querySelectorAll(".pillar-card, .work-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+    });
+  }
+
+  function initScrollProgressAndSpy() {
+    const bar = document.getElementById("scrollProgress");
+    const links = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+    const sections = links
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    function onScroll() {
+      if (bar) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = `${pct}%`;
+      }
+      if (sections.length) {
+        let current = sections[0].id;
+        const atBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 32;
+        if (atBottom) {
+          current = sections[sections.length - 1].id;
+        } else {
+          for (const s of sections) {
+            if (window.scrollY >= s.offsetTop - 180) current = s.id;
+          }
+        }
+        links.forEach((a) =>
+          a.classList.toggle("active", a.getAttribute("href") === `#${current}`)
+        );
+      }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
   }
 
   function renderPrinciples() {
@@ -935,6 +991,7 @@
     wireEvents();
     applyLang(lang);
     initScrollReveal();
+    initScrollProgressAndSpy();
     startCanvases();
   });
 })();

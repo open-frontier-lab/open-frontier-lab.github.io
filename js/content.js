@@ -51,6 +51,14 @@ window.SITE_DATA = {
         aside1: "Open Frontier Lab bridges rigorous academic inquiry with low-latency, deployable engineering—publishing code, recipes, evaluations, and technical notes whenever responsibly possible.",
         aside2: "Explore the unknown. Engineer the future. Keep it open."
       },
+      arc: {
+        s1t: "Perceive & Generate",
+        s1d: "Unified multimodal representations",
+        s2t: "Listen & Respond",
+        s2d: "Continuous full-duplex interaction",
+        s3t: "Reason & Evolve",
+        s3d: "Autonomous agents via RL"
+      },
       research: {
         index: "02 / Research Directions",
         title: "Tightly coupled frontiers of intelligence",
@@ -146,6 +154,14 @@ window.SITE_DATA = {
         quote: "我们相信真正重要的突破发生在<strong>当下范式尚未抵达的边界</strong>。我们提出本质性的科学问题，构建可验证的系统，并向全球社区开放共享。",
         aside1: "Open Frontier Lab 致力于连接严谨的学术探索与低延迟、可落地的系统工程——在负责任的前提下持续开源代码、配方、评测基准与技术报告。",
         aside2: "探索未知边界，塑造未来智能，坚持开放科学。"
+      },
+      arc: {
+        s1t: "感知与生成",
+        s1d: "原生统一多模态表征",
+        s2t: "实时与双工",
+        s2d: "边听边看边表达的连续交互",
+        s3t: "推理与进化",
+        s3d: "强化学习驱动的自主智能体"
       },
       research: {
         index: "02 / 核心研究方向",
