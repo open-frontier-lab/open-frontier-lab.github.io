@@ -229,9 +229,6 @@
             <a href="./project.html?id=${encodeURIComponent(w.id)}">${t(w.title)}</a>
           </h3>
           <p class="work-desc">${t(w.summary)}</p>
-          <div class="work-tags">
-            ${w.tags.map((tag) => `<span class="tag">#${tag}</span>`).join("")}
-          </div>
         </div>
         <div class="work-actions">
           <a class="chip-link" href="./project.html?id=${encodeURIComponent(w.id)}">${dict.openPage} ↗</a>
@@ -348,22 +345,21 @@
     if (activeDemo === "duplex") {
       panel.innerHTML = `
         <div>
-          <h3>${zh ? "全模态全双工并行信号流" : "Omni-modal Full-duplex Streams"}</h3>
+          <h3>${zh ? "全模态全双工" : "Full-duplex Streams"}</h3>
           <p>${
             zh
-              ? "与传统“说完→等待→回复”不同，全双工系统在同一时间轴上并行处理输入感知、内部推理与流式输出，并支持实时打断（Barge-in）平滑接管。"
-              : "Unlike strict turn-based pipelines, full-duplex models run perception, internal reasoning, and streaming output concurrently—supporting natural barge-in recovery."
+              ? "输入感知、推理与流式输出并行运行，支持打断接管。"
+              : "Parallel perception, reasoning, and output with barge-in recovery."
           }</p>
           <div class="demo-controls">
-            <button class="demo-ctrl-btn ${duplexState.listening ? "active" : ""}" id="toggleListen">${zh ? "监听 / 观察" : "Listen / Observe"}</button>
-            <button class="demo-ctrl-btn ${duplexState.thinking ? "active" : ""}" id="toggleThink">${zh ? "并行推理" : "Reason"}</button>
-            <button class="demo-ctrl-btn ${duplexState.speaking ? "active" : ""}" id="toggleSpeak">${zh ? "流式输出" : "Speak"}</button>
-            <button class="demo-ctrl-btn" id="triggerBarge">${zh ? "模拟打断 (Barge-in)" : "Trigger Barge-in"}</button>
+            <button class="demo-ctrl-btn ${duplexState.listening ? "active" : ""}" id="toggleListen">${zh ? "监听" : "Listen"}</button>
+            <button class="demo-ctrl-btn ${duplexState.thinking ? "active" : ""}" id="toggleThink">${zh ? "推理" : "Reason"}</button>
+            <button class="demo-ctrl-btn ${duplexState.speaking ? "active" : ""}" id="toggleSpeak">${zh ? "输出" : "Speak"}</button>
+            <button class="demo-ctrl-btn" id="triggerBarge">${zh ? "模拟打断" : "Barge-in"}</button>
           </div>
         </div>
         <div class="demo-readout">
-          ${zh ? "状态：" : "STATE: "}${duplexState.bargeInTimer > 0 ? (zh ? "正在处理实时打断并重置输出流" : "Barge-in detected · yielding output stream") : zh ? "双向并发活跃中" : "Bidirectional parallel streaming"}<br/>
-          ${zh ? "说明：本图仅为概念信号可视化，非模型实测延迟。" : "NOTE: Conceptual signal visualization (no live model inference)."}
+          ${duplexState.bargeInTimer > 0 ? (zh ? "打断接管中" : "Barge-in active") : zh ? "双向并行中 · 概念演示" : "Parallel streaming · concept only"}
         </div>`;
 
       panel.querySelector("#toggleListen").addEventListener("click", () => {
@@ -387,11 +383,11 @@
       const m = MODALITIES[mmState.selectedModality];
       panel.innerHTML = `
         <div>
-          <h3>${zh ? "统一多模态表征与跨模态注意" : "Unified Multimodal Token Space"}</h3>
+          <h3>${zh ? "统一多模态空间" : "Unified Token Space"}</h3>
           <p>${
             zh
-              ? "点击不同模态，观察视觉、音频、视频、3D 与语言如何映射到统一的潜在核心，并建立密集的跨模态双向注意力连接。"
-              : "Select a modality to highlight how vision, audio, video, 3D, and language project into a shared latent core with bidirectional cross-modal attention."
+              ? "切换模态，观察跨模态注意力与共享核心连接。"
+              : "Select a modality to highlight cross-modal attention."
           }</p>
           <div class="demo-controls">
             ${MODALITIES.map(
@@ -401,8 +397,7 @@
           </div>
         </div>
         <div class="demo-readout">
-          ${zh ? "当前锚定模态：" : "FOCUS MODALITY: "}${t(m.label)}<br/>
-          ${zh ? "路径：模态编码 → 统一 Token 空间 → 原生理解 / 生成" : "PATH: Modality stream → Shared token core → Understanding / Generation"}
+          ${zh ? "当前模态：" : "Focus: "}${t(m.label)}
         </div>`;
       panel.querySelectorAll("[data-mod]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -413,22 +408,21 @@
     } else {
       panel.innerHTML = `
         <div>
-          <h3>${zh ? "Agent × RL 长程轨迹搜索树" : "Agent × RL Trajectory Explorer"}</h3>
+          <h3>${zh ? "Agent × RL 轨迹" : "Agent × RL Rollouts"}</h3>
           <p>${
             zh
-              ? "展示智能体在动态环境中执行“观察 → 规划 → 工具调用 → 验证 → 奖励回传”的多分支探索过程，以及不同探索策略对路径分布的影响。"
-              : "Visualizes branching rollouts across Observe → Plan → Tool → Verify → Reward, showing how exploration policy shapes trajectory coverage."
+              ? "展示不同探索策略下的多步规划与奖励路径。"
+              : "Branching rollouts across exploration policies."
           }</p>
           <div class="demo-controls">
-            <button class="demo-ctrl-btn ${rlState.exploreBias === "explore" ? "active" : ""}" data-bias="explore">${zh ? "高探索" : "Explore"}</button>
-            <button class="demo-ctrl-btn ${rlState.exploreBias === "balanced" ? "active" : ""}" data-bias="balanced">${zh ? "均衡策略" : "Balanced"}</button>
-            <button class="demo-ctrl-btn ${rlState.exploreBias === "exploit" ? "active" : ""}" data-bias="exploit">${zh ? "高利用" : "Exploit"}</button>
-            <button class="demo-ctrl-btn" id="stepRollout">${zh ? "推进展开步骤" : "Advance Horizon"}</button>
+            <button class="demo-ctrl-btn ${rlState.exploreBias === "explore" ? "active" : ""}" data-bias="explore">${zh ? "探索" : "Explore"}</button>
+            <button class="demo-ctrl-btn ${rlState.exploreBias === "balanced" ? "active" : ""}" data-bias="balanced">${zh ? "均衡" : "Balanced"}</button>
+            <button class="demo-ctrl-btn ${rlState.exploreBias === "exploit" ? "active" : ""}" data-bias="exploit">${zh ? "利用" : "Exploit"}</button>
+            <button class="demo-ctrl-btn" id="stepRollout">${zh ? "下一步" : "Step"}</button>
           </div>
         </div>
         <div class="demo-readout">
-          ${zh ? "策略偏好：" : "POLICY BIAS: "}${rlState.exploreBias.toUpperCase()} · ${zh ? "展开深度：" : "HORIZON: "}${rlState.step + 1}/5<br/>
-          ${zh ? "说明：概念性轨迹拓扑演示，非真实训练日志。" : "NOTE: Illustrative rollout topology (not real training logs)."}
+          ${rlState.exploreBias.toUpperCase()} · ${rlState.step + 1}/5
         </div>`;
       panel.querySelectorAll("[data-bias]").forEach((btn) => {
         btn.addEventListener("click", () => {
