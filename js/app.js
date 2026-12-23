@@ -130,6 +130,13 @@
     showToast(DATA.i18n[lang].modal.copied);
   }
 
+  const AREA_GLYPHS = {
+    multimodal: `<svg class="area-glyph" width="44" height="20" viewBox="0 0 44 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="14" cy="10" r="6.5"/><circle cx="22" cy="10" r="6.5" opacity=".7"/><circle cx="30" cy="10" r="6.5" opacity=".45"/><circle cx="22" cy="10" r="1.6" fill="var(--accent)" stroke="none"/></svg>`,
+    "full-duplex": `<svg class="area-glyph" width="44" height="20" viewBox="0 0 44 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 7c4-4 8-4 12 0s8 4 12 0 8-4 16 0"/><path d="M2 13c4 4 8 4 12 0s8-4 12 0 8 4 16 0" stroke="var(--accent-sky)"/><line x1="22" y1="2" x2="22" y2="18" stroke-dasharray="1.5 2" opacity=".4"/></svg>`,
+    "agent-rl": `<svg class="area-glyph" width="44" height="20" viewBox="0 0 44 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="6" cy="10" r="1.8"/><path d="M7.8 10H36" stroke="var(--accent)"/><path d="M7.6 9.2 19 4.2M7.6 10.8 19 15.8M19 4.2 35 9.2" opacity=".4"/><circle cx="19" cy="4.2" r="1.4" opacity=".6"/><circle cx="19" cy="15.8" r="1.4" opacity=".6"/><circle cx="37.5" cy="10" r="2.1" fill="var(--accent)" stroke="none"/></svg>`,
+    frontier: `<svg class="area-glyph" width="44" height="20" viewBox="0 0 44 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M8 14 22 6l14 8-14 4-14-4Z" opacity=".75"/><path d="M22 2v16M8 14l14-4 14 4" opacity=".4"/><circle cx="22" cy="6" r="1.7" fill="var(--accent)" stroke="none"/></svg>`
+  };
+
   function renderPillars() {
     const el = document.getElementById("pillarsGrid");
     if (!el) return;
@@ -138,7 +145,10 @@
         (p) => `
       <article class="area-item">
         <div class="area-meta">
-          <span>${p.num}</span>
+          <span class="area-meta-left">
+            <span>${p.num}</span>
+            ${AREA_GLYPHS[p.id] || ""}
+          </span>
           <span>${t(p.tag)}</span>
         </div>
         <h3 class="area-title">${t(p.title)}</h3>
@@ -388,14 +398,17 @@
   function palette() {
     const dark = theme === "dark";
     return {
-      grid: dark ? "rgba(236,235,230,0.06)" : "rgba(22,22,20,0.06)",
-      axis: dark ? "rgba(236,235,230,0.22)" : "rgba(22,22,20,0.2)",
-      ink: dark ? "rgba(236,235,230,0.88)" : "rgba(22,22,20,0.86)",
-      muted: dark ? "rgba(167,166,160,0.68)" : "rgba(108,106,99,0.78)",
-      accent: dark ? "#b4bbf8" : "#272566",
-      line2: dark ? "#7ea6ff" : "#1d4ed8",
-      line3: dark ? "#5ec0eb" : "#0369a1",
-      bg: dark ? "#15181d" : "#f4f3ee"
+      grid: dark ? "rgba(236,234,227,0.05)" : "rgba(23,22,20,0.055)",
+      axis: dark ? "rgba(236,234,227,0.22)" : "rgba(23,22,20,0.22)",
+      ink: dark ? "rgba(236,234,227,0.9)" : "rgba(23,22,20,0.88)",
+      muted: dark ? "rgba(168,166,158,0.72)" : "rgba(112,109,100,0.82)",
+      accent: dark ? "#b6bdf8" : "#25236b",
+      line2: dark ? "#84a8ff" : "#1d4ed8",
+      line3: dark ? "#6cb8de" : "#1e5b88",
+      wash1: dark ? "rgba(182,189,248,0.10)" : "rgba(37,35,107,0.075)",
+      wash2: dark ? "rgba(132,168,255,0.09)" : "rgba(29,78,216,0.065)",
+      wash3: dark ? "rgba(108,184,222,0.10)" : "rgba(30,91,136,0.07)",
+      bg: dark ? "#14171c" : "#f4f2ec"
     };
   }
 
@@ -403,35 +416,47 @@
     ctx.save();
     ctx.strokeStyle = pal.grid;
     ctx.lineWidth = 1;
-    const step = 36;
-    for (let x = step; x < w; x += step) {
+    const step = 34;
+    for (let x = 26; x < w - 20; x += step) {
       ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
+      ctx.moveTo(x, 22);
+      ctx.lineTo(x, h - 24);
       ctx.stroke();
     }
-    for (let y = step; y < h; y += step) {
+    for (let y = 26; y < h - 20; y += step) {
       ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
+      ctx.moveTo(26, y);
+      ctx.lineTo(w - 22, y);
       ctx.stroke();
     }
-    // Fine reference axis hairlines
+    // Fine reference axis hairlines with subtle Tufte tick marks
     ctx.strokeStyle = pal.axis;
     ctx.beginPath();
-    ctx.moveTo(22, h - 22);
-    ctx.lineTo(w - 22, h - 22);
-    ctx.moveTo(22, 22);
-    ctx.lineTo(22, h - 22);
+    ctx.moveTo(26, h - 24);
+    ctx.lineTo(w - 22, h - 24);
+    ctx.moveTo(26, 22);
+    ctx.lineTo(26, h - 24);
+    for (let x = 26; x <= w - 22; x += step) {
+      ctx.moveTo(x, h - 24);
+      ctx.lineTo(x, h - 20);
+    }
+    for (let y = 26; y <= h - 24; y += step) {
+      ctx.moveTo(22, y);
+      ctx.lineTo(26, y);
+    }
     ctx.stroke();
+    // Axis variable labels
+    ctx.fillStyle = pal.muted;
+    ctx.font = "italic 10.5px Newsreader, Georgia, serif";
+    ctx.fillText("t", w - 18, h - 21);
     ctx.restore();
   }
 
   function drawDuplex(ctx, w, h, tSec, pal, compact) {
     const lanes = [
-      { y: h * 0.28, label: lang === "zh" ? "输入流" : "Input stream", color: pal.accent, active: duplexState.listening, amp: compact ? 13 : 16, freq: 0.022, speed: 1.5 },
-      { y: h * 0.50, label: lang === "zh" ? "内部状态" : "Internal state", color: pal.line2, active: duplexState.thinking, amp: compact ? 8 : 11, freq: 0.032, speed: 1.1 },
-      { y: h * 0.72, label: lang === "zh" ? "输出流" : "Output stream", color: pal.line3, active: duplexState.speaking, amp: compact ? 13 : 16, freq: 0.025, speed: -1.3 }
+      { y: h * 0.27, label: lang === "zh" ? "输入流  x(t)" : "Input stream  x(t)", color: pal.accent, wash: pal.wash1, active: duplexState.listening, amp: compact ? 14 : 18, freq: 0.022, speed: 1.4 },
+      { y: h * 0.50, label: lang === "zh" ? "内部状态  h(t)" : "Internal state  h(t)", color: pal.line2, wash: pal.wash2, active: duplexState.thinking, amp: compact ? 9 : 12, freq: 0.032, speed: 1.05 },
+      { y: h * 0.72, label: lang === "zh" ? "输出流  y(t)" : "Output stream  y(t)", color: pal.line3, wash: pal.wash3, active: duplexState.speaking, amp: compact ? 14 : 18, freq: 0.025, speed: -1.25 }
     ];
 
     const barge = duplexState.bargeInTimer > 0;
@@ -439,52 +464,88 @@
       duplexState.bargeInTimer -= 1;
       const bx = w * 0.62;
       ctx.save();
-      ctx.strokeStyle = "#b91c1c";
-      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = "#9f1239";
+      ctx.setLineDash([3, 3]);
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(bx, 28);
       ctx.lineTo(bx, h - 28);
       ctx.stroke();
-      ctx.fillStyle = "#b91c1c";
+      ctx.fillStyle = "#9f1239";
       ctx.font = "italic 11px Newsreader, Georgia, serif";
-      ctx.fillText(lang === "zh" ? "打断" : "interrupt", bx + 6, 38);
+      ctx.fillText(lang === "zh" ? "打断" : "interrupt", bx + 6, 39);
       ctx.restore();
     }
 
+    // Subtle vertical sample cursor linking all three concurrent streams
+    const sampleX = 38 + ((w - 68) * (0.42 + Math.sin(tSec * 0.55) * 0.18));
+    ctx.save();
+    ctx.strokeStyle = pal.axis;
+    ctx.setLineDash([2, 3]);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(sampleX, 26);
+    ctx.lineTo(sampleX, h - 26);
+    ctx.stroke();
+    ctx.restore();
+
     lanes.forEach((lane, idx) => {
+      const scale = lane.active ? (barge && idx === 2 ? 0.18 : 1) : 0.07;
+      const pts = [];
+      for (let x = 36; x <= w - 28; x += 3) {
+        const env = Math.sin(((x - 36) / (w - 64)) * Math.PI);
+        const y =
+          lane.y +
+          (Math.sin(x * lane.freq + tSec * lane.speed + idx * 1.35) * 0.68 +
+            Math.sin(x * lane.freq * 2.05 - tSec * 0.85) * 0.32) *
+            lane.amp *
+            env *
+            scale;
+        pts.push({ x, y });
+      }
+
+      // Painterly harmonic wash under curve
       ctx.save();
+      ctx.fillStyle = lane.wash;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, lane.y);
+      pts.forEach((p) => ctx.lineTo(p.x, p.y));
+      ctx.lineTo(pts[pts.length - 1].x, lane.y);
+      ctx.closePath();
+      ctx.fill();
+
       // Baseline rule
       ctx.strokeStyle = pal.grid;
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(34, lane.y);
+      ctx.moveTo(36, lane.y);
       ctx.lineTo(w - 28, lane.y);
       ctx.stroke();
 
-      const scale = lane.active ? (barge && idx === 2 ? 0.2 : 1) : 0.08;
+      // Primary fine ink curve
       ctx.strokeStyle = lane.color;
-      ctx.globalAlpha = lane.active ? 0.88 : 0.28;
-      ctx.lineWidth = 1.5;
+      ctx.globalAlpha = lane.active ? 0.92 : 0.28;
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      for (let x = 34; x <= w - 28; x += 3) {
-        const env = Math.sin(((x - 34) / (w - 62)) * Math.PI);
-        const y =
-          lane.y +
-          (Math.sin(x * lane.freq + tSec * lane.speed + idx * 1.3) * 0.7 +
-            Math.sin(x * lane.freq * 2 - tSec * 0.9) * 0.3) *
-            lane.amp *
-            env *
-            scale;
-        if (x === 34) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
+      pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
       ctx.stroke();
 
+      // Sample intersection ring
+      const samplePt = pts.reduce((a, b) => (Math.abs(b.x - sampleX) < Math.abs(a.x - sampleX) ? b : a));
+      ctx.globalAlpha = lane.active ? 1 : 0.35;
+      ctx.fillStyle = pal.bg;
+      ctx.strokeStyle = lane.color;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(samplePt.x, samplePt.y, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Italic serif variable label
       ctx.globalAlpha = 1;
       ctx.fillStyle = pal.muted;
       ctx.font = "italic 11.5px Newsreader, Georgia, serif";
-      ctx.fillText(lane.label, 36, lane.y - (compact ? 17 : 20));
+      ctx.fillText(lane.label, 38, lane.y - (compact ? 18 : 22));
       ctx.restore();
     });
   }

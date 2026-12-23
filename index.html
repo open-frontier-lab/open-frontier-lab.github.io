@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/styles.css?v=20261223e" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261223f" />
 </head>
 <body data-page="home">
   <header class="site-header">
@@ -77,7 +77,9 @@
 
           <figure class="figure-plate">
             <div class="figure-frame">
-              <canvas id="heroCanvas" aria-label="Conceptual schematic of research directions"></canvas>
+              <div class="figure-frame-inner">
+                <canvas id="heroCanvas" aria-label="Conceptual schematic of research directions"></canvas>
+              </div>
             </div>
             <figcaption class="figure-caption">
               <span><strong>Figure 1.</strong> <span data-i18n="hero.figureCaption">Coupled research streams.</span></span>
@@ -176,25 +178,27 @@
         </div>
 
         <div class="demo-stage">
-          <div class="demo-tabs" role="tablist">
-            <button class="demo-tab active" type="button" data-demo-tab="duplex">
-              <span class="demo-tab-index">Fig. 2</span>
-              <span data-i18n="hero.modeDuplex">Full-duplex</span>
-            </button>
-            <button class="demo-tab" type="button" data-demo-tab="multimodal">
-              <span class="demo-tab-index">Fig. 3</span>
-              <span data-i18n="hero.modeMultimodal">Multimodal</span>
-            </button>
-            <button class="demo-tab" type="button" data-demo-tab="agent">
-              <span class="demo-tab-index">Fig. 4</span>
-              <span data-i18n="hero.modeAgent">RL Agents</span>
-            </button>
-          </div>
-          <div class="demo-body">
-            <div class="demo-canvas-wrap">
-              <canvas id="demoCanvas"></canvas>
+          <div class="demo-stage-inner">
+            <div class="demo-tabs" role="tablist">
+              <button class="demo-tab active" type="button" data-demo-tab="duplex">
+                <span class="demo-tab-index">Fig. 2</span>
+                <span data-i18n="hero.modeDuplex">Full-duplex</span>
+              </button>
+              <button class="demo-tab" type="button" data-demo-tab="multimodal">
+                <span class="demo-tab-index">Fig. 3</span>
+                <span data-i18n="hero.modeMultimodal">Multimodal</span>
+              </button>
+              <button class="demo-tab" type="button" data-demo-tab="agent">
+                <span class="demo-tab-index">Fig. 4</span>
+                <span data-i18n="hero.modeAgent">RL Agents</span>
+              </button>
             </div>
-            <div class="demo-panel" id="demoPanel"></div>
+            <div class="demo-body">
+              <div class="demo-canvas-wrap">
+                <canvas id="demoCanvas"></canvas>
+              </div>
+              <div class="demo-panel" id="demoPanel"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -291,7 +295,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./js/content.js?v=20261223e"></script>
-  <script src="./js/app.js?v=20261223e"></script>
+  <script src="./js/content.js?v=20261223f"></script>
+  <script src="./js/app.js?v=20261223f"></script>
 </body>
 </html>
