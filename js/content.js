@@ -82,7 +82,7 @@ window.SITE_DATA = {
         desc: "Vector emblems and banners archived for papers, slides, blogs, and community repositories."
       },
       join: {
-        index: "07 / Get Involved",
+        index: "06 / Get Involved",
         title: "Build the frontier with us",
         desc: "We welcome curious researchers, ML & systems engineers, students, and partner labs interested in open, reproducible frontier AI.",
         ctaGithub: "Visit GitHub Organization",
@@ -178,7 +178,7 @@ window.SITE_DATA = {
         desc: "矢量图标与横版 Banner 统一归档，方便论文、幻灯片、技术博客与社区仓库直接复用。"
       },
       join: {
-        index: "07 / 加入与合作",
+        index: "06 / 加入与合作",
         title: "与我们共同探索未知边界",
         desc: "我们欢迎对前沿 AI 抱有好奇心的研究者、算法与系统工程师、高校学生及合作实验室共同参与。",
         ctaGithub: "访问 GitHub 组织",

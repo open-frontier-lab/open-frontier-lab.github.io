@@ -101,7 +101,6 @@
       renderFilters();
       renderWorks();
       renderPrinciples();
-      renderAssets();
       renderRoles();
       renderDemoPanel();
     } else if (document.body.dataset.page === "project") {
