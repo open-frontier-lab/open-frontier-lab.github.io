@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Frontier Lab — Exploring the Boundaries of Future AI</title>
+  <meta name="description" content="Open Frontier Lab is an open-source academic research collective dedicated to multimodal perception & generation, omni-modal full-duplex interaction, and agents with reinforcement learning." />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Open Frontier Lab" />
+  <meta property="og:description" content="Exploring the boundaries of the unknown. Building the intelligence of the future." />
+  <meta property="og:url" content="https://open-frontier-lab.github.io/" />
+  <meta property="og:image" content="https://open-frontier-lab.github.io/assets/open-frontier-lab-banner.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Open Frontier Lab" />
+  <meta name="twitter:description" content="Multimodal Perception & Generation · Omni-modal Full-duplex · Agents & RL" />
+  <meta name="twitter:image" content="https://open-frontier-lab.github.io/assets/open-frontier-lab-banner.jpeg" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/open-frontier-lab-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body data-page="home">
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Open Frontier Lab Home">
+        <img class="brand-mark" src="./assets/open-frontier-lab-icon.svg" alt="" width="28" height="28" />
+        <span class="brand-wordmark">
+          <span>Open Frontier Lab</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#mission" data-i18n="nav.mission">Mission</a>
+        <a href="#research" data-i18n="nav.research">Research</a>
+        <a href="#works" data-i18n="nav.works">Works</a>
+        <a href="#demos" data-i18n="nav.demos">Demos</a>
+        <a href="#assets" data-i18n="nav.brand">Assets</a>
+        <a href="#join" data-i18n="nav.join">Join Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">中文</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme"></button>
+        <a class="icon-btn" href="https://github.com/open-frontier-lab" target="_blank" rel="noopener" aria-label="GitHub Organization">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+          </svg>
+        </a>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">Open-Source Academic Research Collective</span>
+          </div>
+          <h1 class="hero-title" data-i18n-html="hero.title">
+            Exploring the boundaries of <em>the unknown</em>. Building the intelligence of <em>the future</em>.
+          </h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Open Frontier Lab investigates next-generation AI paradigms—unified multimodal intelligence, real-time omni-modal full-duplex interaction, and self-improving agents powered by reinforcement learning.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#research" data-i18n="hero.ctaPrimary">Explore Research</a>
+            <a class="btn btn-secondary" href="#demos" data-i18n="hero.ctaSecondary">Try Concept Demos</a>
+            <a class="btn btn-ghost" href="https://github.com/open-frontier-lab" target="_blank" rel="noopener">
+              <span data-i18n="hero.ctaGithub">GitHub Org</span> ↗
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="hero.metaFocusLabel">Core Focus</span>
+              <span class="meta-value" data-i18n="hero.metaFocusVal">Multimodal · Full-Duplex · Agent &amp; RL</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="hero.metaModelLabel">Ethos</span>
+              <span class="meta-value" data-i18n="hero.metaModelVal">Open Science &amp; Reproducibility</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="hero.metaStageLabel">Stage</span>
+              <span class="meta-value" data-i18n="hero.metaStageVal">Founding Research Wave</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Interactive research signal visualizer">
+          <canvas id="heroCanvas"></canvas>
+          <div class="hero-visual-caption">
+            <span data-i18n="hero.canvasLabel">Interactive Signal Motif</span>
+            <div class="caption-pills">
+              <button class="caption-pill" type="button" data-hero-mode="multimodal" data-i18n="hero.modeMultimodal">Multimodal</button>
+              <button class="caption-pill active" type="button" data-hero-mode="duplex" data-i18n="hero.modeDuplex">Full-Duplex</button>
+              <button class="caption-pill" type="button" data-hero-mode="agent" data-i18n="hero.modeAgent">Agent × RL</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / Mission -->
+    <section class="section" id="mission">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <span class="section-index" data-i18n="mission.index">01 / Mission</span>
+            <h2 class="section-title" data-i18n="mission.title">Beyond incremental benchmarks</h2>
+          </div>
+        </div>
+        <div class="mission-grid">
+          <blockquote class="manifesto-quote" data-i18n-html="mission.quote">
+            We believe the most consequential breakthroughs live at the <strong>edges of what current paradigms cannot yet do</strong>. We ask foundational questions, build verifiable systems, and keep our discoveries open.
+          </blockquote>
+          <div class="mission-aside">
+            <p style="margin:0;" data-i18n="mission.aside1">
+              Open Frontier Lab bridges rigorous academic inquiry with low-latency, deployable engineering—publishing code, recipes, evaluations, and technical notes whenever responsibly possible.
+            </p>
+            <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--accent);" data-i18n="mission.aside2">
+              Explore the unknown. Engineer the future. Keep it open.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Research Directions -->
+    <section class="section" id="research">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <span class="section-index" data-i18n="research.index">02 / Research Directions</span>
+            <h2 class="section-title" data-i18n="research.title">Tightly coupled frontiers of intelligence</h2>
+            <p class="section-desc" data-i18n="research.desc">
+              Our agenda spans perception, continuous real-time interaction, autonomous decision-making, and the infrastructure that makes open science reproducible.
+            </p>
+          </div>
+        </div>
+        <div class="pillars-grid" id="pillarsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 03 / Works & Projects -->
+    <section class="section" id="works">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <span class="section-index" data-i18n="works.index">03 / Works &amp; Projects</span>
+            <h2 class="section-title" data-i18n="works.title">Papers, releases &amp; research tracks</h2>
+            <p class="section-desc" data-i18n="works.desc">
+              Our founding wave of open-source repositories, technical reports, and benchmarks is currently underway. Click any track to open its project page template.
+            </p>
+          </div>
+          <div class="filter-bar" id="worksFilters" role="tablist" aria-label="Filter projects"></div>
+        </div>
+
+        <div class="works-list" id="worksList"></div>
+
+        <div class="works-footnote">
+          <span data-i18n-html="works.footnote">
+            Maintainers: add new papers, weights, or demo links directly in <code>js/content.js</code> — each item automatically renders here and at <code>project.html?id=...</code>.
+          </span>
+          <a class="chip-link" href="https://github.com/open-frontier-lab/open-frontier-lab.github.io" target="_blank" rel="noopener">Edit on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Interactive Demos -->
+    <section class="section" id="demos">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <span class="section-index" data-i18n="demos.index">04 / Interactive Demos</span>
+            <h2 class="section-title" data-i18n="demos.title">Live concept visualizers</h2>
+            <p class="section-desc" data-i18n="demos.desc">
+              Explore lightweight client-side prototypes illustrating the mechanisms we study. Real model sandboxes (Hugging Face Spaces / WebRTC) will be linked here alongside each release.
+            </p>
+          </div>
+        </div>
+
+        <div class="demo-stage">
+          <div class="demo-tabs" role="tablist">
+            <button class="demo-tab active" type="button" data-demo-tab="duplex">
+              <span class="demo-tab-index">01</span>
+              <span data-i18n="hero.modeDuplex">Full-Duplex</span>
+            </button>
+            <button class="demo-tab" type="button" data-demo-tab="multimodal">
+              <span class="demo-tab-index">02</span>
+              <span data-i18n="hero.modeMultimodal">Multimodal</span>
+            </button>
+            <button class="demo-tab" type="button" data-demo-tab="agent">
+              <span class="demo-tab-index">03</span>
+              <span data-i18n="hero.modeAgent">Agent × RL</span>
+            </button>
+          </div>
+          <div class="demo-body">
+            <div class="demo-canvas-wrap">
+              <canvas id="demoCanvas"></canvas>
+              <div class="demo-honest-label">
+                <span class="eyebrow-dot" style="width:6px;height:6px;box-shadow:none;" aria-hidden="true"></span>
+                <span data-i18n="demos.badge">Interactive Concept · Client-Side Prototype</span>
+              </div>
+            </div>
+            <div class="demo-panel" id="demoPanel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Principles -->
+    <section class="section" id="principles">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <span class="section-index" data-i18n="principles.index">05 / Open Science Principles</span>
+            <h2 class="section-title" data-i18n="principles.title">How we build &amp; share</h2>
+          </div>
+        </div>
+        <div class="principles-grid" id="principlesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 06 / Brand Assets -->
+    <section class="section" id="assets">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <span class="section-index" data-i18n="assets.index">06 / Brand Assets</span>
+            <h2 class="section-title" data-i18n="assets.title">Official visual archive</h2>
+            <p class="section-desc" data-i18n="assets.desc">
+              Vector emblems and banners archived for papers, slides, blogs, and community repositories.
+            </p>
+          </div>
+        </div>
+        <div class="assets-grid" id="assetsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 07 / Join -->
+    <section class="section" id="join">
+      <div class="container reveal">
+        <div class="cta-card">
+          <div>
+            <span class="section-index" data-i18n="join.index">07 / Get Involved</span>
+            <h2 class="cta-title" data-i18n="join.title">Build the frontier with us</h2>
+            <p class="cta-desc" data-i18n="join.desc">
+              We welcome curious researchers, ML &amp; systems engineers, students, and partner labs interested in open, reproducible frontier AI.
+            </p>
+            <div class="cta-roles" id="joinRoles"></div>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://github.com/open-frontier-lab" target="_blank" rel="noopener">
+              <span data-i18n="join.ctaGithub">Visit GitHub Organization</span> ↗
+            </a>
+            <button class="btn btn-secondary" id="labCiteBtn" type="button" data-i18n="join.ctaCite">
+              Copy Lab Citation (BibTeX)
+            </button>
+            <a class="btn btn-ghost" href="https://github.com/open-frontier-lab/.github" target="_blank" rel="noopener">
+              <span data-i18n="join.ctaGuide">How to Contribute</span> ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="./assets/open-frontier-lab-icon.svg" alt="" width="20" height="20" />
+        <span><strong>Open Frontier Lab</strong> · <span data-i18n="footer.tagline">Toward open, grounded, and genuinely general intelligence.</span></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/open-frontier-lab" target="_blank" rel="noopener" data-i18n="footer.orgHome">GitHub Org</a>
+        <a href="https://github.com/open-frontier-lab/.github/blob/main/profile/README.md" target="_blank" rel="noopener" data-i18n="footer.profileReadme">Profile README</a>
+        <a href="https://github.com/open-frontier-lab/open-frontier-lab.github.io" target="_blank" rel="noopener" data-i18n="footer.siteRepo">Website Source</a>
+        <a href="#assets" data-i18n="footer.brandAssets">Brand Assets</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BibTeX Modal -->
+  <div class="modal-backdrop" id="bibtexModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="bibtexModalTitle">BibTeX Citation</h3>
+        <button class="icon-btn" id="bibtexClose" type="button" aria-label="Close">×</button>
+      </div>
+      <pre class="code-block" id="bibtexCode"></pre>
+      <div class="modal-foot">
+        <button class="btn btn-primary" id="bibtexCopy" type="button" data-i18n="modal.copy">Copy BibTeX</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/content.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

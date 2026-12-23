@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="ofl-midnight-grad" x1="80" y1="384" x2="432" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="35%" stop-color="#4338CA"/>
+      <stop offset="70%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <g fill="url(#ofl-midnight-grad)">
+    <!-- Left 60-degree slanted slash -->
+    <polygon points="228.5,128 282.5,128 134.5,384 80.5,384"/>
+    <!-- Upper frontier bar -->
+    <polygon points="283.5,192 431.5,192 404.5,239 256.5,239"/>
+    <!-- Lower frontier bar -->
+    <polygon points="236.5,273 384.5,273 357.5,320 209.5,320"/>
+  </g>
+</svg>
