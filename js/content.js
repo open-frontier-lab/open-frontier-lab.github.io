@@ -23,7 +23,7 @@ window.SITE_DATA = {
         research: "Research",
         works: "Works",
         demos: "Demos",
-        brand: "Assets",
+        principles: "Principles",
         join: "Join Us"
       },
       hero: {
@@ -101,10 +101,12 @@ window.SITE_DATA = {
       footer: {
         home: "Home",
         tagline: "Toward open, grounded, and genuinely general intelligence.",
+        colResearch: "Research",
+        colLab: "Lab",
+        colLinks: "Open Source",
         orgHome: "GitHub Org",
         profileReadme: "Profile README",
-        siteRepo: "Website Source",
-        brandAssets: "Brand Assets"
+        siteRepo: "Website Source"
       },
       modal: {
         bibtexTitle: "BibTeX Citation",
@@ -127,7 +129,7 @@ window.SITE_DATA = {
         research: "研究方向",
         works: "作品与项目",
         demos: "交互 Demo",
-        brand: "视觉素材",
+        principles: "原则",
         join: "加入我们"
       },
       hero: {
@@ -205,10 +207,12 @@ window.SITE_DATA = {
       footer: {
         home: "首页",
         tagline: "迈向开放、可靠、真正通用的未来智能。",
+        colResearch: "研究方向",
+        colLab: "实验室",
+        colLinks: "开源入口",
         orgHome: "GitHub 组织",
         profileReadme: "组织 README",
-        siteRepo: "网站源码",
-        brandAssets: "视觉素材"
+        siteRepo: "网站源码"
       },
       modal: {
         bibtexTitle: "BibTeX 引用",

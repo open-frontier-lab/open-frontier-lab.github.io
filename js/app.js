@@ -524,13 +524,13 @@
   function getCanvasPalette() {
     const dark = theme === "dark";
     return {
-      grid: dark ? "rgba(148,163,184,0.06)" : "rgba(15,23,42,0.05)",
-      ink: dark ? "rgba(241,245,249,0.88)" : "rgba(15,23,42,0.85)",
-      muted: dark ? "rgba(148,163,184,0.68)" : "rgba(71,85,105,0.72)",
-      indigo: dark ? "#818cf8" : "#4338ca",
+      grid: dark ? "rgba(243,242,237,0.055)" : "rgba(20,20,19,0.055)",
+      ink: dark ? "rgba(243,242,237,0.9)" : "rgba(20,20,19,0.88)",
+      muted: dark ? "rgba(169,168,162,0.72)" : "rgba(74,73,69,0.72)",
+      indigo: dark ? "#9aa5ff" : "#3730a3",
       cobalt: dark ? "#60a5fa" : "#1d4ed8",
       sky: dark ? "#38bdf8" : "#0284c7",
-      beamAlpha: dark ? 0.14 : 0.11
+      beamAlpha: dark ? 0.11 : 0.085
     };
   }
 
