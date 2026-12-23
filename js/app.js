@@ -180,8 +180,7 @@
       { id: "all", label: DATA.i18n[lang].works.filterAll },
       { id: "multimodal", label: lang === "zh" ? "多模态" : "Multimodal" },
       { id: "full-duplex", label: lang === "zh" ? "全双工" : "Full-Duplex" },
-      { id: "agent-rl", label: "Agent & RL" },
-      { id: "infra", label: lang === "zh" ? "开放基建" : "Open Infra" }
+      { id: "agent-rl", label: "Agent & RL" }
     ];
     el.innerHTML = cats
       .map(

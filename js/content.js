@@ -468,53 +468,6 @@ window.SITE_DATA = {
   year={2026},
   url={https://open-frontier-lab.github.io/project.html?id=ofl-agent-rl-track}
 }`
-    },
-    {
-      id: "ofl-open-web",
-      year: "2026",
-      status: "released",
-      statusLabel: { en: "Open Source", zh: "已开源" },
-      category: "infra",
-      categoryLabel: { en: "Open Infra", zh: "开放基建" },
-      title: {
-        en: "Open Frontier Lab Web & Brand System",
-        zh: "Open Frontier Lab 官网与视觉规范"
-      },
-      authors: {
-        en: "Open Frontier Lab",
-        zh: "Open Frontier Lab"
-      },
-      summary: {
-        en: "Zero-build academic GitHub Pages template, bilingual project showcase schema, and vector brand assets for open-source AI labs.",
-        zh: "零构建学术 GitHub Pages 站点、双语项目展示模板与矢量品牌视觉资产，支持快速发布论文与交互 Demo。"
-      },
-      abstract: {
-        en: "Built directly for instant deployment on GitHub Pages without fragile build pipelines. Researchers can add new publications, code releases, and interactive demos by editing a single structured content file (js/content.js).",
-        zh: "专为 GitHub Pages 即时部署设计，无复杂构建依赖。研究者只需编辑单个结构化配置文件（js/content.js），即可发布新论文、开源代码与交互式 Demo 页面。"
-      },
-      deliverables: {
-        en: [
-          "Zero-build bilingual EN/ZH responsive site with light/dark mode",
-          "Interactive client-side concept visualizers for core research pillars",
-          "Reusable project detail page template (project.html?id=...)",
-          "Official SVG & JPEG brand archive"
-        ],
-        zh: [
-          "零构建中英双语、支持明暗主题切换的响应式站点",
-          "三大核心研究方向的前端交互概念演示台",
-          "可复用的学术项目详情页模板（project.html?id=...）",
-          "官方 SVG 与 JPEG 品牌视觉归档"
-        ]
-      },
-      tags: ["github-pages", "bilingual", "template", "brand-system"],
-      repo: "https://github.com/open-frontier-lab/open-frontier-lab.github.io",
-      demoAnchor: "#demos",
-      bibtex: `@misc{ofl2026web,
-  title={Open Frontier Lab},
-  author={{Open Frontier Lab}},
-  year={2026},
-  url={https://open-frontier-lab.github.io/}
-}`
     }
   ],
 
